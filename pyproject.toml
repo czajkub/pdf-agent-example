@@ -12,6 +12,7 @@ dependencies = [
     "streamlit>=1.50.0",
     "fastapi>=0.116.1",
     "fastapi-cli>=0.0.8",
+    "pypdf>=6.1.1",
 ]
 
 [dependency-groups]

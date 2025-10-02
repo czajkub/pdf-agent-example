@@ -2,15 +2,13 @@ from pydantic_graph import Graph
 
 from app.agent.workflows.nodes import (
     StartNode,
-    ClassifyNode,
-    GenerateNode,
-    RefuseNode,
-    TranslateNode
+    PDFNode,
+    GuardrailsNode
 )
-from app.agent.workflows.nodes.pdf_node import PDFNode
-from app.agent.workflows.nodes.guardrails import GuardrailsNode
+# from app.agent.workflows.nodes.guardrails import GuardrailsNode
+
 
 pdf_workflow = Graph(
-    nodes=(StartNode, PDFNode),
+    nodes=(StartNode, PDFNode, GuardrailsNode),
     name="PDFWorkflow"
 )

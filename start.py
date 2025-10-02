@@ -1,4 +1,3 @@
-# Your application code
 import asyncio
 
 from app.agent.factories.pdf_factory import PDFFactory
@@ -16,11 +15,13 @@ async def main():
             start_node=StartNode(),
             state=WorkflowState(),
             deps=manager.to_deps(
-                message=input("$"),
+                message=input("$ "),
                 language="english",
-                pdf_path="example.pdf"
+                pdf_path="example.pdf",
+                chat_history=[],
             )
         )
-        print(result.output)
+        print('\n', result.output, '\n')
+
 
 asyncio.run(main())

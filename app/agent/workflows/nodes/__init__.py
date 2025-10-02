@@ -4,6 +4,7 @@ from .generation import GenerateNode
 from .guardrails import GuardrailsNode
 from .refusal import RefuseNode
 from .translation import TranslateNode
+from .pdf_node import PDFNode
 
 __all__ = [
     'StartNode',
@@ -12,4 +13,5 @@ __all__ = [
     'GuardrailsNode',
     'RefuseNode',
     'TranslateNode',
+    'PDFNode',
 ]

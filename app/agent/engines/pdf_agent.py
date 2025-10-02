@@ -1,7 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from pydantic_ai import RunContext
+from pydantic_ai.messages import ModelRequest, ModelResponse
 
 from app.agent.engines.agent_base import BaseAgent, BaseAgentDeps
 from app.agent.tools.get_pdf import get_pdf_text
@@ -10,7 +12,7 @@ from app.agent.tools.get_pdf import get_pdf_text
 @dataclass
 class PDFAgentDeps(BaseAgentDeps):
     """Custom dependencies for your agent."""
-    pdf_path: Path | str = "example.pdf"
+    pdf_path: Path | str = "example.pdf",
 
 
 class PDFAgent(BaseAgent):
@@ -25,16 +27,23 @@ class PDFAgent(BaseAgent):
         )
 
         @self.agent.tool
-        def get_pdf(ctx: RunContext[PDFAgentDeps]) -> str:
-            """Get pdf from path specified by user"""
-            return str(get_pdf_text(pdf_path=ctx.deps.pdf_path))
+        def get_pdf(ctx: RunContext[PDFAgentDeps]) -> dict[str, Any]:
+            """
+                Get pdf from path specified by user
+            """
+            return get_pdf_text(pdf_path=ctx.deps.pdf_path)
 
-        # @self.agent.instructions
-        # def add_custom_context(ctx: RunContext[PDFAgentDeps]) -> str:
-        #     return f"Use the pdf path: {ctx.deps.pdf_path}"
 
-    async def process_request(self, query: str, pdf_path: str) -> str:
+        @self.agent.instructions
+        def add_custom_context(ctx: RunContext[PDFAgentDeps]) -> str:
+            return f"Use the pdf path: {ctx.deps.pdf_path}"
+
+    async def process_request(self,
+                              query: str,
+                              chat_history: list[ModelRequest | ModelResponse],
+                              pdf_path: str):
         """Your custom processing logic."""
         deps = PDFAgentDeps(language=self.language, pdf_path=pdf_path)
-        result = await self.agent.run(user_prompt=query, deps=deps)
-        return str(result.output)
+        result = await self.agent.run(user_prompt=query, message_history=chat_history, deps=deps)
+        return result
+
